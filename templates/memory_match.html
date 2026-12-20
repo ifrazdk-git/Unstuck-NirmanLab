@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | Unstuck</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/audio-mixer.css">
+    
+  <link rel="stylesheet" href="/static/css/games.css">
+
+    <script src="/static/js/main.js" defer></script>
+    <script src="/static/js/audio-mixer.js" defer></script>
+    <script src="/static/js/games-dialog.js" defer></script>
+    
+  <script src="/static/js/memory-match.js" defer data-page-module></script>
+
+    <meta name="description" content="Choose a focus timer, take a breathing break, play a puzzle or reflect in a journal saved in your browser.">
+    <link rel="stylesheet" href="/static/css/share.css">
+    <script src="/static/js/share.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <button
+        class="site-menu-toggle"
+        id="site-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+      >
+        <span>Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <nav class="site-navigation" id="site-navigation" aria-label="Main navigation" hidden>
+        <a href="/">Home</a>
+        <a href="/focus">Focus Room</a>
+        <a href="/breathe">Breathe &amp; Reset</a>
+        <a href="/journal">My Journal</a>
+      </nav>
+    </header>
+
+    <main id="page-content" class="page-content" data-page="{{ page_id }}" tabindex="-1">
+      
+  <section class="games-page memory-page" aria-labelledby="memory-heading">
+    <a class="games-back-link" href="/games">
+      <span aria-hidden="true">←</span> Back to Mini Games
+    </a>
+
+    <header class="games-heading games-game-heading">
+      <div class="games-title-row">
+        <h1 id="memory-heading">Memory Match</h1>
+        <button class="games-info-trigger" type="button" data-dialog-trigger="memory-info" aria-label="How to play Memory Match" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="memory-game">
+      <div class="game-controls-row">
+        <label class="game-select-label" for="memory-difficulty">Difficulty
+          <select id="memory-difficulty" class="game-select" data-memory-difficulty>
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <p class="game-counter" aria-live="polite">Moves <strong data-memory-moves>0</strong></p>
+        <p class="game-counter" aria-live="polite">Pairs <strong data-memory-pairs>0 / 8</strong></p>
+      </div>
+      <div class="memory-board memory-medium" data-memory-board role="group" aria-label="Memory Match cards"></div>
+      <div class="memory-actions">
+        <button class="game-button game-button-secondary" type="button" data-memory-restart>Restart</button>
+        <button class="game-button" type="button" data-memory-new>New Game</button>
+      </div>
+      <p class="game-live-status" data-memory-status role="status" aria-live="polite"></p>
+    </div>
+
+    <dialog class="games-dialog games-info-dialog" id="memory-info" aria-labelledby="memory-info-title" aria-describedby="memory-info-description">
+      <button class="games-dialog-close" type="button" data-dialog-close aria-label="Close information">×</button>
+      <p class="games-eyebrow">A NOTE BEFORE YOU BEGIN</p>
+      <h2 id="memory-info-title">How to Play Memory Match</h2>
+      <p class="games-dialog-copy" id="memory-info-description">Find all the matching pairs hidden behind the cards.</p>
+      <div class="games-instructions">
+        <h3>How to Play</h3>
+        <ul>
+          <li>Select a card to reveal its illustration.</li>
+          <li>Select another card to find its matching pair.</li>
+          <li>Matching cards stay face up.</li>
+          <li>Different cards flip back after a short moment.</li>
+          <li>Remember their positions and try again.</li>
+        </ul>
+      </div>
+      <p class="games-dialog-copy">Each attempt counts as one move.</p>
+      <p class="games-dialog-note">There's no time limit. Play at your own pace.</p>
+      <button class="game-button games-dialog-action" type="button" data-dialog-close>Got it</button>
+    </dialog>
+
+    <dialog class="games-dialog games-complete-dialog" id="memory-complete" aria-labelledby="memory-complete-title">
+      <div class="games-complete-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m18 33 9 9 19-21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+      <h2 id="memory-complete-title">All Matched!</h2>
+      <p class="games-complete-message">You found every pair. Nicely done.</p>
+      <dl class="games-results">
+        <div><dt>Difficulty</dt><dd data-memory-complete-difficulty></dd></div>
+        <div><dt>Total moves</dt><dd data-memory-complete-moves></dd></div>
+        <div><dt>Pairs matched</dt><dd data-memory-complete-pairs></dd></div>
+      </dl>
+      <button class="game-button games-dialog-action" type="button" data-memory-play-again>Play Again</button>
+      <a class="games-dialog-secondary-link" href="/games">Back to Mini Games</a>
+      <a class="games-dialog-tertiary-link" href="/focus">Return to Focus Room</a>
+    </dialog>
+
+    <div class="memory-illustration-templates" hidden aria-hidden="true">
+      <template data-illustration="cat">
+        <svg viewBox="0 0 100 100">
+          <path d="M20 38 17 17l22 12a34 34 0 0 1 22 0l22-12-3 22a34 34 0 1 1-60 0Z" fill="#D98D5E" stroke="#493526" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="m23 29-1-6 10 5m45 1 1-6-10 5" fill="#E8A6A0" stroke="#493526" stroke-width="2" stroke-linejoin="round"/>
+          <path d="m39 31 5-6m12 6 5-6" fill="none" stroke="#B96843" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="38" cy="51" rx="3" ry="4" fill="#493526"/><ellipse cx="62" cy="51" rx="3" ry="4" fill="#493526"/>
+          <path d="m47 59 3 2 3-2-3-3-3 3Zm3 3v4m-4-1 4 1 4-1M42 60l-12-2m12 7-13 2m25-7 12-2m-12 7 13 2" fill="none" stroke="#493526" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 70c5 7 11 10 18 10s13-3 18-10" fill="none" stroke="#F5EBDD" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </template>
+      <template data-illustration="headphones">
+        <svg viewBox="0 0 100 100">
+          <path d="M20 55V47a30 30 0 0 1 60 0v8" fill="none" stroke="#493526" stroke-width="9" stroke-linecap="round"/>
+          <path d="M20 53V47a30 30 0 0 1 60 0v6" fill="none" stroke="#C87950" stroke-width="6" stroke-linecap="round"/>
+          <rect x="13" y="49" width="19" height="32" rx="8" fill="#C87950" stroke="#493526" stroke-width="3"/>
+          <rect x="68" y="49" width="19" height="32" rx="8" fill="#C87950" stroke="#493526" stroke-width="3"/>
+          <rect x="18" y="56" width="9" height="19" rx="4" fill="#F5EBDD" stroke="#493526" stroke-width="2"/>
+          <rect x="73" y="56" width="9" height="19" rx="4" fill="#F5EBDD" stroke="#493526" stroke-width="2"/>
+          <path d="M39 25c7-5 15-6 22-3" fill="none" stroke="#E8A98A" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </template>
+      <template data-illustration="pen">
+        <svg viewBox="0 0 100 100">
+          <g transform="rotate(38 50 50)">
+            <path d="M50 12 62 29v43L50 90 38 72V29Z" fill="#684633" stroke="#493526" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M50 12 62 29H38Z" fill="#D2AA63" stroke="#493526" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M50 12v13m-11 5h22m-22 5h22m-22 5h22" fill="none" stroke="#F0D396" stroke-width="2"/>
+            <path d="M43 69h14l-7 17Z" fill="#D2AA63" stroke="#493526" stroke-width="2"/>
+            <path d="M50 74v6" stroke="#493526" stroke-width="2"/>
+            <path d="M42 47h16" stroke="#A57A52" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </template>
+      <template data-illustration="notepad">
+        <svg viewBox="0 0 100 100">
+          <rect x="22" y="14" width="60" height="73" rx="8" fill="#78805A" stroke="#493526" stroke-width="3"/>
+          <rect x="29" y="19" width="49" height="64" rx="4" fill="#F5EBDD" stroke="#493526" stroke-width="2.5"/>
+          <path d="M38 37h30m-30 11h30m-30 11h23m-23 11h28" stroke="#C5B49C" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M22 27h8m-8 12h8m-8 12h8m-8 12h8m-8 12h8" stroke="#493526" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M22 25v-6m0 18v-6m0 18v-6m0 18v-6m0 18v-6" stroke="#E8D7C2" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="m58 25 3 3 6-7" fill="none" stroke="#C87950" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </template>
+      <template data-illustration="clock">
+        <svg viewBox="0 0 100 100">
+          <path d="m28 22-7-10 18 3m33 7 7-10-18 3" fill="#C87950" stroke="#493526" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M29 22a31 31 0 0 1 42 0" fill="none" stroke="#493526" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="50" cy="54" r="33" fill="#C87950" stroke="#493526" stroke-width="3.5"/>
+          <circle cx="50" cy="54" r="25" fill="#F5EBDD" stroke="#493526" stroke-width="2.5"/>
+          <path d="M50 37v18l12 7" fill="none" stroke="#493526" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="55" r="3" fill="#C87950"/>
+          <path d="M50 33v4m0 34v4M29 54h4m34 0h4" stroke="#78805A" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M36 17h8m12 0h8" stroke="#E7B47D" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </template>
+      <template data-illustration="coffee">
+        <svg viewBox="0 0 100 100">
+          <path d="M26 40h45v31a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12Z" fill="#F5EBDD" stroke="#493526" stroke-width="3.5"/>
+          <path d="M71 48h6a10 10 0 0 1 0 20h-7" fill="none" stroke="#493526" stroke-width="4" stroke-linecap="round"/>
+          <path d="M31 43h35v8H31Z" fill="#754B34"/>
+          <path d="M42 34c-7-8 7-10 1-19m15 19c-7-8 7-10 1-19" fill="none" stroke="#78805A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M46 59c3-4 8-4 11 0-4 6-7 8-11 10-4-3-7-5-11-10 3-4 8-4 11 0Z" fill="#C87950"/>
+          <path d="M34 79h27" stroke="#E8D7C2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </template>
+      <template data-illustration="plant">
+        <svg viewBox="0 0 100 100">
+          <path d="M50 61V36m0 16c-16 0-24-9-24-22 14-1 23 5 24 22Zm0-7c0-15 8-23 22-23 1 14-6 22-22 23Zm-2-9c-10-10-9-20 1-29 11 9 12 19-1 29Zm2 15c12-10 22-9 30 2-10 10-20 11-30-2Z" fill="#87926B" stroke="#493526" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="m30 61 4 28h32l4-28Z" fill="#C87950" stroke="#493526" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M32 68h36m-31 13h26" stroke="#E8A98A" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M50 61v-9m-1 9L35 42m15 5 16-18" fill="none" stroke="#493526" stroke-width="2"/>
+        </svg>
+      </template>
+      <template data-illustration="bulb">
+        <svg viewBox="0 0 100 100">
+          <path d="M31 44a19 19 0 1 1 38 0c0 8-5 12-9 18H40c-4-6-9-10-9-18Z" fill="#E9C568" stroke="#493526" stroke-width="3.5"/>
+          <path d="M41 63h18v13H41Zm3 13v6h12v-6m-10 6v5h8v-5" fill="#9A7754" stroke="#493526" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M44 69h12m-12 5h12" stroke="#E8D7C2" stroke-width="2"/>
+          <path d="M50 7v9m-31 6 7 6m48-6-7 6M13 48h10m54 0h10" stroke="#C87950" stroke-width="3" stroke-linecap="round"/>
+          <path d="M39 41c1-5 5-8 10-9" fill="none" stroke="#FFF1BD" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </template>
+      <template data-illustration="croissant">
+        <svg viewBox="0 0 100 100">
+          <path d="M16 62c4-17 16-33 34-39l2 21c-6 10-8 20-8 34-13 4-23 0-28-7-3-3-3-6 0-9Zm68 0C80 45 68 29 50 23l-2 21c6 10 8 20 8 34 13 4 23 0 28-7 3-3 3-6 0-9Z" fill="#D99C4D" stroke="#493526" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M48 43c-8 10-11 21-10 34m14-54c-5 12-5 23 0 34m-16-29c-9 12-13 25-12 38m28-43c5 12 5 23 0 34m14-29c9 12 13 25 12 38m-28 15c-8 6-17 7-25 3m28-3c8 6 17 7 25 3" fill="none" stroke="#F2C678" stroke-width="3" stroke-linecap="round"/>
+          <path d="M25 50c2-7 6-13 11-18m28 0c5 5 9 11 11 18" fill="none" stroke="#E9B663" stroke-width="2"/>
+        </svg>
+      </template>
+      <template data-illustration="books">
+        <svg viewBox="0 0 100 100">
+          <path d="M17 65h67v18H17a4 4 0 0 1-4-4v-10a4 4 0 0 1 4-4Z" fill="#78805A" stroke="#493526" stroke-width="3"/>
+          <path d="M23 70h58v7H23Z" fill="#F5EBDD"/>
+          <path d="M24 43h60v20H24a4 4 0 0 1-4-4V47a4 4 0 0 1 4-4Z" fill="#C87950" stroke="#493526" stroke-width="3"/>
+          <path d="M29 48h50v8H29Z" fill="#F5EBDD"/>
+          <path d="M20 21h62v19H20a4 4 0 0 1-4-4V25a4 4 0 0 1 4-4Z" fill="#D7B98F" stroke="#493526" stroke-width="3"/>
+          <path d="M25 26h52v7H25Z" fill="#F5EBDD"/>
+          <path d="M67 21v19l5-4 5 4V21" fill="#C87950" stroke="#493526" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M16 31h5m-1 22h5m-8 21h6" stroke="#493526" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </template>
+    </div>
+  </section>
+
+    </main>
+
+    <div id="page-transition" aria-hidden="true"></div>
+
+    <div
+      id="global-audio"
+      data-audio-base="/static/audio/"
+    ></div>
+
+    <button type="button" id="share-open" aria-haspopup="dialog" aria-controls="share-dialog">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M2 2h7v7H2z M13 2h7v7h-7z M2 13h7v7H2z M12 13h4v3h4v4h-3 M12 17v3h2 M20 12v2"/><path stroke-width="2.4" d="M4.3 5.5h2.4m7.6 0h2.4M4.3 16.5h2.4"/></svg>
+      Take Unstuck with you
+    </button>
+    <dialog id="share-dialog" aria-labelledby="share-heading">
+      <form method="dialog"><button aria-label="Close QR code" autofocus>×</button></form>
+      <h2 id="share-heading">Continue on your phone</h2>
+      <img src="/static/unstuck-qr.png" width="296" height="296" alt="QR code for the Unstuck homepage">
+      <p>Scan with your camera to open Unstuck.</p>
+      <small>Journal entries stay in the browser where you write them.</small>
+    </dialog>
+  </body>
+</html>

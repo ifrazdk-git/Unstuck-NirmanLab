@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/home.js') }}" defer data-page-module></script>
+{% endblock %}
+
+{% block content %}
+  <div class="home-journey">
+    <div class="u3-motion">
+      <div class="u3-stage">
+        <section class="home-scene home-opening u3-scene u3-intro" aria-labelledby="home-heading" id="home-top">
+          <div class="u3-glow" aria-hidden="true"></div>
+          <div class="u3-dust" aria-hidden="true"></div>
+          <svg class="u3-flora" viewBox="0 0 400 340" aria-hidden="true">
+            <g id="u3-herb">
+              <g stroke="#a59a68" stroke-width="1.7" fill="none"><path d="M-9 -14Q84 132 338 159M-7 13Q95 88 113 296M114 87Q173 46 254 58"/></g>
+              <g fill="#797952"><path d="M51 51Q115 12 153 50Q91 59 51 51M115 88Q174 81 206 163Q135 140 115 88M176 112Q216 60 273 99Q221 124 176 112M36 64Q63 136 20 186Q8 123 36 64M99 209Q141 245 107 313Q88 246 99 209M269 147Q314 121 365 163Q310 178 269 147"/></g>
+              <g fill="#a79a66"><path d="M66 65Q99 109 86 167Q39 132 66 65M179 63Q218 24 282 56Q233 73 179 63M215 129Q256 124 301 212Q240 192 215 129M82 145Q134 159 155 232Q108 220 82 145M89 180Q37 217 50 283Q89 244 89 180"/></g>
+              <g fill="none" stroke="#3e3926" stroke-width="1.2" opacity=".6"><path d="M116 89l66 54M84 147l56 64M221 131l64 61M179 112l72 -16M60 51l66 -9M101 216l8 69M69 68l10 76M185 61l69 -9"/></g>
+              <g fill="#db8559"><circle cx="159" cy="82" r="5"/><circle cx="145" cy="90" r="3"/><circle cx="65" cy="186" r="5"/><circle cx="74" cy="198" r="4"/><circle cx="289" cy="133" r="4"/></g>
+            </g>
+          </svg>
+          <div class="u3-corner" aria-hidden="true">
+            <svg class="u3-flora" viewBox="0 0 400 340"><use href="#u3-herb"></use></svg>
+          </div>
+          <div class="u3-letterhead">
+            <p class="u3-eyebrow">A gentler way forward</p>
+            <div class="u3-title">
+              <canvas class="u3-paint" width="2000" height="556" aria-hidden="true"></canvas>
+              <h1 id="home-heading">Unstuck</h1>
+            </div>
+            <p class="u3-tag">A little progress goes a long way.</p>
+          </div>
+          <button type="button" class="u3-jump" aria-label="Scroll to Focus Room">
+            Scroll to explore
+            <svg width="18" height="25" viewBox="0 0 18 25" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1v21M2 15l7 7 7-7"/></svg>
+          </button>
+        </section>
+
+        <section class="home-scene focus-scene u3-scene u3-focus" id="focus-scene" aria-labelledby="focus-scene-heading">
+          <div class="u3-inside">
+            <div class="u3-copy">
+              <p class="u3-over">01 / Focus Room</p>
+              <h2 id="focus-scene-heading">One thing<br>at a time.</h2>
+              <p class="u3-desc">Pick one task. Choose a 25, 30, 45 or 50-minute focus session and plan your breaks.</p>
+              <a class="u3-again" data-magnetic href="{{ url_for('focus_room') }}">Enter Focus Room</a>
+            </div>
+            <div class="u3-timepiece">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 510" class="u3-clock" role="img" aria-label="Olive alarm clock with a cream dial">
+                <style>
+                  .u3-clock .u3-hand {transform-box:view-box;transform-origin:240px 278px;animation:u3-turn 60s linear infinite}
+                  .u3-clock .u3-hour {animation-duration:43200s;animation-delay:-36500s}
+                  .u3-clock .u3-minute {animation-duration:3600s;animation-delay:-500s}
+                  .u3-clock .u3-second {animation-delay:-20s}
+                  @keyframes u3-turn {from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+                  @media(prefers-reduced-motion: reduce){.u3-clock .u3-hand {animation-play-state:paused}}
+                </style>
+                <ellipse cx="240" cy="472" rx="166" ry="12" fill="#573621" opacity=".11"/>
+                <g stroke="#443528" stroke-linejoin="round" stroke-linecap="round" fill="none">
+                  <path stroke-width="14" d="M149 410l-28 53M331 410l28 53"/>
+                  <path stroke-width="6" d="M186 112V81a54 54 0 0 1 108 0v31"/>
+                  <path stroke-width="7" d="M240 85v22M140 131 90 62M340 131l50-69"/>
+                  <g stroke-width="4.5">
+                    <rect x="220" y="74" width="40" height="13" rx="6" fill="#cf7650"/>
+                    <g fill="#889169">
+                      <path d="M49 140C5 69 116-5 160 66Z"/>
+                      <path d="M431 140C475 69 364-5 320 66Z"/>
+                      <circle cx="240" cy="278" r="178"/>
+                    </g>
+                    <circle cx="240" cy="278" r="157" fill="#fff6e4" stroke-width="3.5"/>
+                  </g>
+                </g>
+                <g stroke="#453729" stroke-width="4" stroke-linecap="round">
+                  <path d="M240 133v10" transform="rotate(0 240 278)"/>
+                  <path d="M240 133v6" transform="rotate(30 240 278)"/>
+                  <path d="M240 133v6" transform="rotate(60 240 278)"/>
+                  <path d="M240 133v10" transform="rotate(90 240 278)"/>
+                  <path d="M240 133v6" transform="rotate(120 240 278)"/>
+                  <path d="M240 133v6" transform="rotate(150 240 278)"/>
+                  <path d="M240 133v10" transform="rotate(180 240 278)"/>
+                  <path d="M240 133v6" transform="rotate(210 240 278)"/>
+                  <path d="M240 133v6" transform="rotate(240 240 278)"/>
+                  <path d="M240 133v10" transform="rotate(270 240 278)"/>
+                  <path d="M240 133v6" transform="rotate(300 240 278)"/>
+                  <path d="M240 133v6" transform="rotate(330 240 278)"/>
+                </g>
+                <g text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="27" fill="#3c3024">
+                  <text x="298.00" y="186.54">1</text><text x="340.46" y="229.00">2</text><text x="356.00" y="287.00">3</text>
+                  <text x="340.46" y="345.00">4</text><text x="298.00" y="387.46">5</text><text x="240.00" y="403.00">6</text>
+                  <text x="182.00" y="387.46">7</text><text x="139.54" y="345.00">8</text><text x="124.00" y="287.00">9</text>
+                  <text x="139.54" y="229.00">10</text><text x="182.00" y="186.54">11</text><text x="240.00" y="171.00">12</text>
+                </g>
+                <g stroke-linecap="round">
+                  <path class="u3-hand u3-hour" d="M240 278V213" stroke="#3c3024" stroke-width="11" transform="rotate(304.16667 240 278)"/>
+                  <path class="u3-hand u3-minute" d="M240 278V185" stroke="#3c3024" stroke-width="7" transform="rotate(50 240 278)"/>
+                  <path class="u3-hand u3-second" d="M240 298V179" stroke="#bd552f" stroke-width="3" transform="rotate(120 240 278)"/>
+                </g>
+                <circle cx="240" cy="278" r="10" fill="#c15e39" stroke="#3c3024" stroke-width="3"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="u3-track" aria-hidden="true"></div>
+    </div>
+
+    <section class="home-scene journey-scene breathe-scene" id="breathe-scene" aria-labelledby="breathe-scene-heading">
+      <div class="scene-inner">
+        <div class="scene-art breathe-art" aria-hidden="true">
+          <div class="scene-cursor-layer">
+            <div class="scene-idle-layer">
+              <svg class="botanical-sudoku" viewBox="0 0 520 520">
+                <defs>
+                  <linearGradient id="sudoku-paper" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fffaf0"></stop>
+                    <stop offset="1" stop-color="#eadcc6"></stop>
+                  </linearGradient>
+                </defs>
+                <ellipse class="sudoku-shadow" data-pointer-depth="0.12" cx="264" cy="429" rx="169" ry="25"></ellipse>
+                <g class="leaf-sprig leaf-sprig-left" data-pointer-depth="0.2">
+                  <path class="leaf-stem" d="M161 389C138 331 143 268 124 211c-9-28-21-46-35-65"></path>
+                  <path class="leaf-shape" d="M120 275c-42-2-63-25-61-55 30-5 53 12 61 55Z"></path>
+                  <path class="leaf-vein" d="m120 275-48-45"></path>
+                  <path class="leaf-shape leaf-shape-light" d="M140 326c-10-43 5-72 35-82 16 28 5 59-35 82Z"></path>
+                  <path class="leaf-vein" d="m140 326 25-66"></path>
+                  <path class="leaf-shape" d="M99 223c-35-14-47-40-35-65 29 4 46 26 35 65Z"></path>
+                  <path class="leaf-vein" d="m99 223-24-47"></path>
+                  <path class="leaf-shape leaf-shape-light" d="M161 372c-5-36 12-60 39-66 12 25 0 50-39 66Z"></path>
+                  <path class="leaf-vein" d="m161 372 30-54"></path>
+                </g>
+                <g class="leaf-sprig leaf-sprig-right" data-pointer-depth="0.25">
+                  <path class="leaf-stem" d="M356 397c25-55 30-113 54-163 12-24 28-43 45-58"></path>
+                  <path class="leaf-shape leaf-shape-light" d="M408 295c39-7 58-32 52-60-29-1-51 18-52 60Z"></path>
+                  <path class="leaf-vein" d="m408 295 40-51"></path>
+                  <path class="leaf-shape" d="M380 345c16-40 7-70-21-84-20 25-13 57 21 84Z"></path>
+                  <path class="leaf-vein" d="m380 345-17-68"></path>
+                  <path class="leaf-shape leaf-shape-light" d="M445 231c34-19 42-46 26-69-28 8-41 32-26 69Z"></path>
+                  <path class="leaf-vein" d="m445 231 17-50"></path>
+                  <path class="leaf-shape" d="M360 385c11-34-1-61-27-71-16 23-8 51 27 71Z"></path>
+                  <path class="leaf-vein" d="m360 385-18-59"></path>
+                </g>
+                <g class="sudoku-board" data-pointer-depth="0.7">
+                  <path class="sudoku-board-edge" d="m104 95 18-14 297 12-11 371-298-8Z"></path>
+                  <rect class="sudoku-board-paper" x="105" y="80" width="300" height="370" rx="20" fill="url(#sudoku-paper)"></rect>
+                  <path class="sudoku-paper-highlight" d="M128 97h246"></path>
+                  <rect class="sudoku-grid-paper" x="132" y="112" width="246" height="246" rx="2"></rect>
+                  <path class="sudoku-grid-fine" d="M159.3 112v246M186.6 112v246M213.9 112v246M241.2 112v246M268.5 112v246M295.8 112v246M323.1 112v246M350.4 112v246M132 139.3h246M132 166.6h246M132 193.9h246M132 221.2h246M132 248.5h246M132 275.8h246M132 303.1h246M132 330.4h246"></path>
+                  <path class="sudoku-grid-bold" d="M132 112v246M214 112v246M296 112v246M378 112v246M132 112h246M132 194h246M132 276h246M132 358h246"></path>
+                  <g class="sudoku-numbers">
+                    <text class="sudoku-number" x="145" y="135">4</text>
+                    <text class="sudoku-number" x="228" y="163">8</text>
+                    <text class="sudoku-number sudoku-number-clay" x="337" y="135">2</text>
+                    <text class="sudoku-number" x="173" y="245">7</text>
+                    <text class="sudoku-number sudoku-number-clay" x="282" y="218">1</text>
+                    <text class="sudoku-number" x="364" y="272">5</text>
+                    <text class="sudoku-number" x="255" y="327">9</text>
+                    <text class="sudoku-number sudoku-number-clay" x="310" y="300">3</text>
+                  </g>
+                  <path class="sudoku-board-caption" d="M153 390h204"></path>
+                  <circle cx="153" cy="390" r="3" fill="#c87950"></circle>
+                  <circle cx="357" cy="390" r="3" fill="#c87950"></circle>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="scene-copy">
+          <p class="scene-kicker">02 / MAKE ROOM TO RESET</p>
+          <h2 id="breathe-scene-heading">A softer breath. A fresh start.</h2>
+          <p>Follow a guided breathing rhythm, or take a short break with Sudoku or Memory Match.</p>
+          <a class="scene-link" data-magnetic href="{{ url_for('breathe_reset') }}">Explore Breathe &amp; Reset <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-scene journey-scene journal-scene" id="journal-scene" aria-labelledby="journal-scene-heading">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <p class="scene-kicker">03 / NOTICE WHAT MATTERS</p>
+          <h2 id="journal-scene-heading">Leave a little room for you.</h2>
+          <p>Write down what’s on your mind and revisit entries saved in this browser.</p>
+          <a class="scene-link" data-magnetic href="{{ url_for('journal') }}">Open My Journal <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="scene-art journal-art" aria-hidden="true">
+          <div class="scene-cursor-layer">
+            <div class="scene-idle-layer">
+              <svg class="open-journal" viewBox="0 0 600 520">
+                <defs>
+                  <linearGradient id="journal-page-left" x1="0" y1="0" x2="0.8" y2="1">
+                    <stop offset="0" stop-color="#fffdf5"></stop>
+                    <stop offset="1" stop-color="#eadcc7"></stop>
+                  </linearGradient>
+                  <linearGradient id="journal-page-right" x1="1" y1="0" x2="0.1" y2="1">
+                    <stop offset="0" stop-color="#fffaf0"></stop>
+                    <stop offset="1" stop-color="#e7d7c1"></stop>
+                  </linearGradient>
+                  <linearGradient id="journal-leather" x1="0" y1="0" x2="0.9" y2="1">
+                    <stop offset="0" stop-color="#7d8060"></stop>
+                    <stop offset="1" stop-color="#50573d"></stop>
+                  </linearGradient>
+                </defs>
+                <ellipse class="journal-shadow" data-pointer-depth="0.12" cx="302" cy="430" rx="217" ry="28"></ellipse>
+                <g class="journal-object" data-pointer-depth="0.38">
+                  <path class="journal-cover-base" d="M75 143Q194 92 297 141Q412 91 525 144L512 405Q406 365 298 414Q183 364 87 411Z"></path>
+                  <path class="journal-cover-edge" d="M84 153Q193 108 297 153V399Q189 357 94 396Z"></path>
+                  <path class="journal-cover-edge journal-cover-edge-right" d="M303 153Q412 105 516 154L505 395Q408 356 303 399Z"></path>
+                  <g class="journal-pages">
+                    <path class="journal-page-left" d="M101 132Q200 100 291 148L286 379Q194 345 106 380Z"></path>
+                    <path class="journal-page-edge" d="M108 385Q198 351 286 383m20 0q94-32 185-2m-389 11q89-32 177-2m27 0q92-30 181-1"></path>
+                    <path class="journal-paper-lines journal-lines-left" d="M130 178q68-20 136 2m-135 28q67-20 134 2m-132 28q67-19 132 2m-131 28q66-18 130 2m-129 28q65-18 128 2"></path>
+                    <g class="journal-right-page">
+                    <path class="journal-page-right" d="M305 148Q405 105 500 137L493 380Q403 345 305 379Z"></path>
+                    <path class="journal-paper-lines journal-lines-right" d="M328 178q69-20 146-4m-145 32q68-19 143-4m-142 32q67-18 141-4m-140 32q66-17 138-3m-137 32q66-17 135-3"></path>
+                    <path class="journal-ink" d="M329 277q25-9 49-7t24-12"></path>
+                    <g class="journal-pen">
+                      <path class="pen-body" d="m477 101 15 13-75 135-15 9 2-17Z"></path>
+                      <path class="pen-highlight" d="m480 106 5 4-70 129"></path>
+                      <path class="pen-brass" d="m477 101 15 13-6 10-15-13Z"></path>
+                      <path class="pen-tip" d="m402 258 15-9-5 12Z"></path>
+                      <path d="m402 258 6 3-8 3Z" fill="#30241d"></path>
+                    </g>
+                    </g>
+                    <path class="journal-spine-shadow" d="M293 145q8-4 14 0l-2 238q-6-4-14-1Z"></path>
+                    <path class="journal-spine-highlight" d="M300 151v225"></path>
+                  </g>
+                  <path class="journal-ribbon" d="m295 382 15-3 6 76-13-15-12 17Z"></path>
+                  <path class="journal-cover-highlight" d="M107 154q76-32 151-5m72 3q82-36 156-9"></path>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="back-to-top" href="#home-top">Back to top <span aria-hidden="true">↑</span></a>
+    </section>
+  </div>
+<footer class="unstuck-footer">
+
+  <div class="footer-about">
+    <h2>About Unstuck.</h2>
+
+    <p>
+      Unstuck was created to help students overcome academic
+      procrastination, build healthier study habits and find
+      a little breathing room in their everyday lives.
+    </p>
+
+    <p class="footer-credit">
+      Designed & developed by Ifraz Khan
+    </p>
+
+    <p class="footer-college">
+      Terna Engineering College<br>
+      Nirman Lab Project · 2026
+    </p>
+  </div>
+
+  <div class="footer-faq">
+    <h2>FAQs.</h2>
+
+    <details>
+      <summary>What is Unstuck?</summary>
+      <p>
+        A student productivity website combining focused study,
+        guided breathing, relaxing games and personal journaling.
+      </p>
+    </details>
+
+    <details>
+      <summary>What is the Pomodoro technique?</summary>
+      <p>
+        A time management technique that divides work into
+        focused sessions separated by short breaks.
+      </p>
+    </details>
+
+    <details>
+      <summary>Where are my journal entries saved?</summary>
+      <p>
+        Your entries are stored locally in your browser.
+        Clearing your browser's site data will remove them.
+      </p>
+    </details>
+
+    <details>
+      <summary>Do I need an account?</summary>
+      <p>
+        No. You can start using Unstuck immediately
+        without signing up.
+      </p>
+    </details>
+
+    <details>
+      <summary>Is Unstuck free to use?</summary>
+      <p>
+        Yes. All features are currently available for free.
+      </p>
+    </details>
+
+  </div>
+
+</footer>
+{% endblock %}

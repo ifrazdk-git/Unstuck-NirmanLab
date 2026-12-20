@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | Unstuck</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/audio-mixer.css">
+    
+  <link rel="stylesheet" href="/static/css/games.css">
+
+    <script src="/static/js/main.js" defer></script>
+    <script src="/static/js/audio-mixer.js" defer></script>
+    <script src="/static/js/games-dialog.js" defer></script>
+    
+  <script src="/static/js/sudoku.js" defer data-page-module></script>
+
+    <meta name="description" content="Choose a focus timer, take a breathing break, play a puzzle or reflect in a journal saved in your browser.">
+    <link rel="stylesheet" href="/static/css/share.css">
+    <script src="/static/js/share.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <button
+        class="site-menu-toggle"
+        id="site-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+      >
+        <span>Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <nav class="site-navigation" id="site-navigation" aria-label="Main navigation" hidden>
+        <a href="/">Home</a>
+        <a href="/focus">Focus Room</a>
+        <a href="/breathe">Breathe &amp; Reset</a>
+        <a href="/journal">My Journal</a>
+      </nav>
+    </header>
+
+    <main id="page-content" class="page-content" data-page="{{ page_id }}" tabindex="-1">
+      
+  <section class="games-page sudoku-page" aria-labelledby="sudoku-heading">
+    <a class="games-back-link" href="/games">
+      <span aria-hidden="true">←</span> Back to Mini Games
+    </a>
+
+    <header class="games-heading games-game-heading">
+      <div class="games-title-row">
+        <h1 id="sudoku-heading">Sudoku</h1>
+        <button class="games-info-trigger" type="button" data-dialog-trigger="sudoku-info" aria-label="How to play Sudoku" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="sudoku-game">
+      <div class="game-controls-row">
+        <label class="game-select-label" for="sudoku-difficulty">Difficulty
+          <select id="sudoku-difficulty" class="game-select" data-sudoku-difficulty>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <p class="game-counter" aria-live="polite">Mistakes <strong data-sudoku-mistakes>0</strong></p>
+        <button class="game-button game-button-secondary" type="button" data-sudoku-new>New Game</button>
+      </div>
+
+      <div class="sudoku-board" data-sudoku-board role="grid" aria-label="Sudoku board"></div>
+      <div class="sudoku-number-toolbar" data-sudoku-numbers role="group" aria-label="Enter a number"></div>
+
+      <div class="sudoku-actions" aria-label="Sudoku actions">
+        <button class="game-button" type="button" data-sudoku-hint>Hint</button>
+        <button class="game-button game-button-secondary" type="button" data-sudoku-erase>Erase</button>
+        <button class="game-button game-button-secondary" type="button" data-sudoku-undo>Undo</button>
+      </div>
+      <p class="game-live-status" data-sudoku-status role="status" aria-live="polite"></p>
+    </div>
+
+    <dialog class="games-dialog games-info-dialog" id="sudoku-info" aria-labelledby="sudoku-info-title" aria-describedby="sudoku-info-description">
+      <button class="games-dialog-close" type="button" data-dialog-close aria-label="Close information">×</button>
+      <p class="games-eyebrow">A NOTE BEFORE YOU BEGIN</p>
+      <h2 id="sudoku-info-title">How to Play Sudoku</h2>
+      <p class="games-dialog-copy" id="sudoku-info-description">Fill the empty squares with numbers from 1 to 9.</p>
+      <div class="games-instructions">
+        <h3>The Rules</h3>
+        <ul>
+          <li>Each row must contain every number from 1 to 9 exactly once.</li>
+          <li>Each column must contain every number from 1 to 9 exactly once.</li>
+          <li>Each 3×3 box must contain every number from 1 to 9 exactly once.</li>
+        </ul>
+        <h3>Getting Started</h3>
+        <ul>
+          <li>Select an empty square and enter a number using your keyboard or the number buttons below the board.</li>
+          <li>Use Hint if you get stuck, Erase to remove a number and Undo to reverse your last move.</li>
+        </ul>
+      </div>
+      <p class="games-dialog-note">There's no rush. Take your time and enjoy the puzzle.</p>
+      <button class="game-button games-dialog-action" type="button" data-dialog-close>Got it</button>
+    </dialog>
+
+    <dialog class="games-dialog games-complete-dialog" id="sudoku-complete" aria-labelledby="sudoku-complete-title">
+      <div class="games-complete-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m18 33 9 9 19-21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+      <h2 id="sudoku-complete-title">Puzzle Complete!</h2>
+      <p class="games-complete-message">Nicely done. You solved the puzzle.</p>
+      <dl class="games-results">
+        <div><dt>Difficulty</dt><dd data-complete-difficulty></dd></div>
+        <div><dt>Mistakes</dt><dd data-complete-mistakes></dd></div>
+        <div><dt>Hints used</dt><dd data-complete-hints></dd></div>
+      </dl>
+      <button class="game-button games-dialog-action" type="button" data-sudoku-play-again>Play Again</button>
+      <a class="games-dialog-secondary-link" href="/games">Back to Mini Games</a>
+      <a class="games-dialog-tertiary-link" href="/focus">Return to Focus Room</a>
+    </dialog>
+  </section>
+
+    </main>
+
+    <div id="page-transition" aria-hidden="true"></div>
+
+    <div
+      id="global-audio"
+      data-audio-base="/static/audio/"
+    ></div>
+
+    <button type="button" id="share-open" aria-haspopup="dialog" aria-controls="share-dialog">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M2 2h7v7H2z M13 2h7v7h-7z M2 13h7v7H2z M12 13h4v3h4v4h-3 M12 17v3h2 M20 12v2"/><path stroke-width="2.4" d="M4.3 5.5h2.4m7.6 0h2.4M4.3 16.5h2.4"/></svg>
+      Take Unstuck with you
+    </button>
+    <dialog id="share-dialog" aria-labelledby="share-heading">
+      <form method="dialog"><button aria-label="Close QR code" autofocus>×</button></form>
+      <h2 id="share-heading">Continue on your phone</h2>
+      <img src="/static/unstuck-qr.png" width="296" height="296" alt="QR code for the Unstuck homepage">
+      <p>Scan with your camera to open Unstuck.</p>
+      <small>Journal entries stay in the browser where you write them.</small>
+    </dialog>
+  </body>
+</html>

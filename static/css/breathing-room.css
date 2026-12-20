@@ -1,0 +1,682 @@
+#page-content[data-page="breathing-room"] {
+  max-width: 52rem;
+  padding-block: clamp(1.25rem, 3vh, 2rem);
+}
+
+#page-content[data-page="breathing-room"] .breathing-room {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#page-content[data-page="breathing-room"] .breathing-back-link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+  color: var(--brown);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color var(--transition-duration) var(--transition-easing);
+}
+
+#page-content[data-page="breathing-room"] .breathing-back-link:hover {
+  color: var(--terracotta);
+}
+
+#page-content[data-page="breathing-room"] .breathing-back-link svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-heading {
+  max-width: 38rem;
+  margin-bottom: 0.4rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-eyebrow {
+  margin-bottom: 0.35rem;
+  color: var(--olive);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+}
+
+#page-content[data-page="breathing-room"] .breathing-heading h1 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+}
+
+#page-content[data-page="breathing-room"] .breathing-title-row {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+#page-content[data-page="breathing-room"] .breathing-title-row h1 {
+  margin-bottom: 0.35rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-help-button {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.65rem);
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(73 53 38 / 22%);
+  border-radius: 50%;
+  background: transparent;
+  color: rgb(73 53 38 / 70%);
+  cursor: pointer;
+  font-family: var(--display-font);
+  font-size: 1.1rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition:
+    border-color 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#page-content[data-page="breathing-room"] .breathing-help-button:hover {
+  border-color: var(--terracotta);
+  background: var(--cream);
+  color: var(--terracotta);
+}
+
+#page-content[data-page="breathing-room"] .breathing-info-dialog {
+  position: fixed;
+  width: min(440px, calc(100% - 2rem));
+  max-width: 440px;
+  max-height: min(90vh, 48rem);
+  overflow-y: auto;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid #cbbda3;
+  border-radius: 3px;
+  background: #F6EFDD;
+  color: #30261D;
+  font-family: var(--display-font);
+  box-shadow: 0 12px 36px rgb(48 38 29 / 12%);
+  text-align: center;
+}
+
+#page-content[data-page="breathing-room"] .breathing-info-dialog[open] {
+  animation: breathing-dialog-open 400ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+#page-content[data-page="breathing-room"] .breathing-info-dialog.is-closing {
+  animation: breathing-dialog-close 250ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+#page-content[data-page="breathing-room"] .breathing-info-dialog::backdrop {
+  background: rgb(35 28 21 / 43%);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: rgb(73 53 38 / 70%);
+  cursor: pointer;
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-mark {
+  width: 3.2rem;
+  height: 3.2rem;
+  margin: 0 auto 1.1rem;
+  color: var(--terracotta);
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+#page-content[data-page="breathing-room"] .breathing-info-dialog .breathing-eyebrow {
+  margin-bottom: 0.55rem;
+  color: #897B68;
+  font-family: var(--display-font);
+}
+
+#page-content[data-page="breathing-room"] .breathing-info-dialog h2 {
+  margin: 0 0 0.9rem;
+  color: var(--brown);
+  font-family: var(--reading-font);
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-description {
+  margin: 0 auto 1.25rem;
+  color: #57493b;
+  font-family: var(--reading-font);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-description strong {
+  color: var(--brown);
+  font-weight: 700;
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-sequence {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgb(73 53 38 / 18%);
+  border-bottom: 1px solid rgb(73 53 38 / 18%);
+  color: #57493b;
+  font-family: var(--reading-font);
+  font-size: 1.2rem;
+  line-height: 1.35;
+  list-style: none;
+  text-align: left;
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-sequence strong {
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-note {
+  margin: 0 auto 1.25rem;
+  color: rgb(73 53 38 / 72%);
+  font-family: var(--body-font);
+  font-size: 0.94rem;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: left;
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-action {
+  display: inline-flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid #B64935;
+  border-radius: 2px;
+  background: #B64935;
+  color: #fffaf0;
+  cursor: pointer;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 500;
+  transition:
+    background-color 200ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-action:hover {
+  border-color: #963c2c;
+  background: #963c2c;
+  box-shadow: 0 3px 8px rgb(48 38 29 / 12%);
+  transform: translateY(-1px);
+}
+
+#page-content[data-page="breathing-room"] .breathing-heading > p:last-child {
+  margin-bottom: 0;
+  color: rgb(73 53 38 / 76%);
+  font-size: clamp(0.98rem, 2vw, 1.1rem);
+}
+
+#page-content[data-page="breathing-room"] .breathing-visual {
+  position: relative;
+  width: min(76vw, 42svh, 24rem);
+  min-width: 16rem;
+  aspect-ratio: 1;
+  margin-block: 0.35rem 0.5rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-visual-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#page-content[data-page="breathing-room"] .breathing-halo {
+  fill: none;
+  stroke: var(--brown);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+#page-content[data-page="breathing-room"] .breathing-halo-outer {
+  stroke-opacity: 0.12;
+}
+
+#page-content[data-page="breathing-room"] .breathing-halo-middle {
+  stroke-opacity: 0.16;
+}
+
+#page-content[data-page="breathing-room"] .breathing-halo-inner {
+  stroke-opacity: 0.2;
+}
+
+#page-content[data-page="breathing-room"] .breathing-orb {
+  fill: var(--terracotta);
+  fill-opacity: 0.18;
+  stroke: var(--terracotta);
+  stroke-opacity: 0.22;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+#page-content[data-page="breathing-room"] .breathing-square-path {
+  fill: none;
+  stroke: rgb(73 53 38 / 64%);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+#page-content[data-page="breathing-room"] .breathing-marker {
+  fill: var(--terracotta);
+  stroke: var(--cream);
+  stroke-width: 1.3;
+  vector-effect: non-scaling-stroke;
+}
+
+#page-content[data-page="breathing-room"] .breathing-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  pointer-events: none;
+}
+
+#page-content[data-page="breathing-room"] .breathing-instruction {
+  max-width: 15rem;
+  margin: 0;
+  color: var(--brown);
+  font-size: clamp(1.1rem, 3vw, 1.45rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+#page-content[data-page="breathing-room"] .breathing-countdown {
+  min-height: 1.6rem;
+  margin-top: 0.3rem;
+  color: rgb(73 53 38 / 78%);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+#page-content[data-page="breathing-room"] .breathing-countdown[hidden] {
+  display: none;
+}
+
+#page-content[data-page="breathing-room"] .breathing-completion-message {
+  margin: -0.15rem 0 0.6rem;
+  color: var(--olive);
+  font-size: 0.9rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-completion-message[hidden] {
+  display: none;
+}
+
+#page-content[data-page="breathing-room"] .breathing-session-setup {
+  display: flex;
+  width: min(100%, 30rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.55rem;
+  border-top: 1px solid rgb(73 53 38 / 13%);
+  border-bottom: 1px solid rgb(73 53 38 / 13%);
+}
+
+#page-content[data-page="breathing-room"] .breathing-cycle-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-setting-label {
+  color: rgb(73 53 38 / 76%);
+  font-size: 0.9rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-step-button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgb(73 53 38 / 22%);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--brown);
+  cursor: pointer;
+  line-height: 1;
+  transition:
+    background-color var(--transition-duration) var(--transition-easing),
+    border-color var(--transition-duration) var(--transition-easing),
+    color var(--transition-duration) var(--transition-easing);
+}
+
+#page-content[data-page="breathing-room"] .breathing-step-button:hover:not(:disabled) {
+  border-color: var(--terracotta);
+  background: rgb(200 121 80 / 12%);
+  color: var(--brown);
+}
+
+#page-content[data-page="breathing-room"] .breathing-step-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#page-content[data-page="breathing-room"] .breathing-step-button span {
+  margin-top: -0.08em;
+  font-size: 1.25rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-cycle-count {
+  min-width: 1.4rem;
+  color: var(--brown);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+#page-content[data-page="breathing-room"] .breathing-duration {
+  margin: 0;
+  color: rgb(73 53 38 / 70%);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+#page-content[data-page="breathing-room"] .breathing-duration strong {
+  display: block;
+  color: var(--brown);
+  font-weight: 650;
+}
+
+#page-content[data-page="breathing-room"] .breathing-session-actions {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.85rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-action-button,
+#page-content[data-page="breathing-room"] .breathing-reset-button {
+  min-width: 8rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#page-content[data-page="breathing-room"] .breathing-reset-button {
+  border-color: rgb(73 53 38 / 24%);
+  background: transparent;
+  color: var(--brown);
+}
+
+#page-content[data-page="breathing-room"] .breathing-reset-button:hover {
+  border-color: var(--brown);
+  background: var(--tan);
+}
+
+#page-content[data-page="breathing-room"] .breathing-session-actions [hidden] {
+  display: none;
+}
+
+#page-content[data-page="breathing-room"] .breathing-cycle-progress {
+  width: min(100%, 22rem);
+  margin-top: 0.45rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-cycle-status {
+  margin-bottom: 0.45rem;
+  color: rgb(73 53 38 / 68%);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#page-content[data-page="breathing-room"] .breathing-cycle-markers {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.35rem, 1.5vw, 0.7rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#page-content[data-page="breathing-room"] .breathing-cycle-markers li {
+  width: 0.48rem;
+  height: 0.48rem;
+  flex: 0 0 auto;
+  border: 1px solid rgb(73 53 38 / 28%);
+  border-radius: 50%;
+  background: transparent;
+  transition:
+    background-color var(--transition-duration) var(--transition-easing),
+    border-color var(--transition-duration) var(--transition-easing),
+    transform var(--transition-duration) var(--transition-easing);
+}
+
+#page-content[data-page="breathing-room"] .breathing-cycle-markers li.is-current {
+  border-color: var(--terracotta);
+  background: var(--terracotta);
+  transform: scale(1.2);
+}
+
+#page-content[data-page="breathing-room"] .breathing-cycle-markers li.is-complete {
+  border-color: var(--olive);
+  background: var(--olive);
+}
+
+@media (max-width: 520px) {
+  #page-content[data-page="breathing-room"] .breathing-visual {
+    width: min(86vw, 40svh, 22rem);
+    min-width: min(16rem, 100%);
+  }
+
+  #page-content[data-page="breathing-room"] .breathing-session-setup {
+    align-items: flex-start;
+  }
+
+  #page-content[data-page="breathing-room"] .breathing-cycle-selector {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  #page-content[data-page="breathing-room"] .breathing-duration {
+    padding-top: 0.1rem;
+  }
+
+  #page-content[data-page="breathing-room"] .breathing-info-dialog {
+    padding: 2.6rem 1.35rem 1.5rem;
+  }
+
+  #page-content[data-page="breathing-room"] .breathing-dialog-description {
+    font-size: 1.15rem;
+  }
+
+  #page-content[data-page="breathing-room"] .breathing-dialog-sequence {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-content[data-page="breathing-room"] .breathing-cycle-markers li {
+    transition: none;
+  }
+
+  #page-content[data-page="breathing-room"] .breathing-info-dialog[open],
+  #page-content[data-page="breathing-room"] .breathing-info-dialog.is-closing {
+    animation-duration: 0.01ms;
+  }
+}
+
+@keyframes breathing-dialog-open {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes breathing-dialog-close {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(5px) scale(0.98);
+  }
+}
+
+#page-content[data-page="breathing-room"] {
+  padding-top: 5.25rem;
+  padding-bottom: 6rem;
+}
+
+#page-content[data-page="breathing-room"] {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(3rem, 5vh, 4rem);
+  background:
+    radial-gradient(ellipse at 12% 18%, rgb(120 128 90 / 8%), transparent 34%),
+    radial-gradient(ellipse at 88% 73%, rgb(200 121 80 / 6%), transparent 34%),
+    linear-gradient(145deg, #e8ecdf, #dce3d3 72%, #d7dfcd);
+  color: #354431;
+}
+
+#page-content[data-page="breathing-room"]::before,
+#page-content[data-page="breathing-room"]::after {
+  position: absolute;
+  z-index: -1;
+  width: 5rem;
+  height: 8rem;
+  border: 1px solid rgb(79 96 61 / 15%);
+  border-radius: 100% 0 100% 0;
+  background:
+    linear-gradient(58deg, transparent 49%, rgb(79 96 61 / 18%) 50%, transparent 51%),
+    radial-gradient(ellipse at 32% 30%, rgb(120 128 90 / 12%), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+#page-content[data-page="breathing-room"]::before {
+  top: 8rem;
+  left: -1.6rem;
+  transform: rotate(-24deg);
+}
+
+#page-content[data-page="breathing-room"]::after {
+  right: -1.6rem;
+  bottom: 8rem;
+  transform: rotate(38deg) scale(0.82);
+}
+
+#page-content[data-page="breathing-room"] .breathing-room {
+  position: relative;
+  z-index: 0;
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgb(73 53 38 / 10%);
+  border-radius: 1.25rem;
+  background: rgb(245 239 223 / 60%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 66%), 0 14px 36px rgb(73 53 38 / 6%);
+}
+
+#page-content[data-page="breathing-room"] .breathing-visual {
+  margin-block: 0.6rem 0.75rem;
+}
+
+#page-content[data-page="breathing-room"] .breathing-session-setup {
+  width: min(100%, 31rem);
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgb(73 53 38 / 12%);
+  border-radius: 0.75rem;
+  background: rgb(251 247 238 / 76%);
+}
+
+#page-content[data-page="breathing-room"] .breathing-help-button,
+#page-content[data-page="breathing-room"] .breathing-step-button {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+#page-content[data-page="breathing-room"] .breathing-help-button:hover,
+#page-content[data-page="breathing-room"] .breathing-step-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+#page-content[data-page="breathing-room"] .breathing-dialog-action:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+@media (max-width: 620px) {
+  #page-content[data-page="breathing-room"] {
+    padding-bottom: 3rem;
+  }
+
+  #page-content[data-page="breathing-room"] .breathing-room {
+    padding: 1rem 0.8rem;
+  }
+
+  #page-content[data-page="breathing-room"]::before {
+    left: -2rem;
+  }
+
+  #page-content[data-page="breathing-room"]::after {
+    right: -2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-content[data-page="breathing-room"] .breathing-help-button,
+  #page-content[data-page="breathing-room"] .breathing-step-button,
+  #page-content[data-page="breathing-room"] .breathing-dialog-action {
+    transition: none;
+  }
+}
+
+/* Keep the decorative leaves within the viewport on narrow screens. */
+#page-content[data-page="breathing-room"] {
+  overflow-x: clip;
+}

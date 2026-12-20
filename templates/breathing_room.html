@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | Unstuck</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/audio-mixer.css">
+    
+  <link
+    rel="stylesheet"
+    href="/static/css/breathing-room.css"
+  >
+
+    <script src="/static/js/main.js" defer></script>
+    <script src="/static/js/audio-mixer.js" defer></script>
+    <script src="/static/js/games-dialog.js" defer></script>
+    
+  <script src="/static/js/breathing-room.js" defer data-page-module></script>
+
+    <meta name="description" content="Choose a focus timer, take a breathing break, play a puzzle or reflect in a journal saved in your browser.">
+    <link rel="stylesheet" href="/static/css/share.css">
+    <script src="/static/js/share.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <button
+        class="site-menu-toggle"
+        id="site-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+      >
+        <span>Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <nav class="site-navigation" id="site-navigation" aria-label="Main navigation" hidden>
+        <a href="/">Home</a>
+        <a href="/focus">Focus Room</a>
+        <a href="/breathe">Breathe &amp; Reset</a>
+        <a href="/journal">My Journal</a>
+      </nav>
+    </header>
+
+    <main id="page-content" class="page-content" data-page="{{ page_id }}" tabindex="-1">
+      
+  <section class="breathing-room" aria-labelledby="breathing-room-heading">
+    <a class="breathing-back-link" href="/breathe">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      Back to Breathe &amp; Reset
+    </a>
+
+    <header class="breathing-heading">
+      <p class="breathing-eyebrow">GUIDED BREATHING</p>
+      <div class="breathing-title-row">
+        <h1 id="breathing-room-heading">Box Breathing</h1>
+        <button
+          class="breathing-help-button"
+          type="button"
+          data-breathing-help
+          aria-label="Learn why box breathing works"
+          aria-haspopup="dialog"
+          aria-controls="breathing-info-dialog"
+        >?</button>
+      </div>
+      <p>Follow the rhythm of the animation and take a moment for yourself.</p>
+    </header>
+
+    <div class="breathing-visual" role="group" aria-label="Guided box breathing">
+      <svg class="breathing-visual-svg" viewBox="0 0 400 400" aria-hidden="true">
+        <circle class="breathing-halo breathing-halo-outer" cx="200" cy="200" r="130"></circle>
+        <circle class="breathing-halo breathing-halo-middle" cx="200" cy="200" r="119"></circle>
+        <circle class="breathing-halo breathing-halo-inner" cx="200" cy="200" r="108"></circle>
+        <circle
+          class="breathing-orb"
+          data-breathing-orb
+          cx="200"
+          cy="200"
+          r="58"
+        ></circle>
+        <path
+          class="breathing-square-path"
+          data-breathing-path
+          d="M 80 50 H 320 A 30 30 0 0 1 350 80 V 320 A 30 30 0 0 1 320 350 H 80 A 30 30 0 0 1 50 320 V 80 A 30 30 0 0 1 80 50 Z"
+        ></path>
+        <circle class="breathing-marker" data-breathing-marker cx="80" cy="50" r="5"></circle>
+      </svg>
+
+      <div class="breathing-copy">
+        <p class="breathing-instruction" data-breathing-instruction aria-live="polite">Ready?</p>
+        <span class="breathing-countdown" data-breathing-countdown role="timer" aria-live="off" hidden></span>
+      </div>
+    </div>
+
+    <p class="breathing-completion-message" data-session-complete-message hidden>
+      Take this calm with you.
+    </p>
+
+    <section class="breathing-session-setup" aria-label="Breathing session settings">
+      <div class="breathing-cycle-selector" role="group" aria-labelledby="cycle-selector-label">
+        <span class="breathing-setting-label" id="cycle-selector-label">Breathing cycles</span>
+        <div class="breathing-stepper">
+          <button type="button" class="breathing-step-button" data-cycle-decrease aria-label="Use one fewer cycle">
+            <span aria-hidden="true">−</span>
+          </button>
+          <span class="breathing-cycle-count" data-cycle-count aria-live="polite">5</span>
+          <button type="button" class="breathing-step-button" data-cycle-increase aria-label="Use one more cycle">
+            <span aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+      <p class="breathing-duration">
+        Estimated duration <strong data-estimated-duration>1 minute 20 seconds</strong>
+      </p>
+    </section>
+
+    <div class="breathing-session-actions" aria-label="Session controls">
+      <button class="button breathing-action-button" type="button" data-session-start>Start Session</button>
+      <button class="button breathing-action-button" type="button" data-session-pause hidden>Pause</button>
+      <button class="button breathing-action-button" type="button" data-session-resume hidden>Resume</button>
+      <button class="button breathing-reset-button" type="button" data-session-reset hidden>Reset</button>
+      <button class="button breathing-action-button" type="button" data-session-again hidden>Start Again</button>
+    </div>
+
+    <div class="breathing-cycle-progress">
+      <p class="breathing-cycle-status" data-cycle-status>0 of 5 cycles complete</p>
+      <ol class="breathing-cycle-markers" data-cycle-progress aria-label="Cycle progress"></ol>
+    </div>
+
+    <dialog
+      class="breathing-info-dialog"
+      id="breathing-info-dialog"
+      aria-labelledby="breathing-info-title"
+      aria-describedby="breathing-info-description"
+    >
+      <button
+        class="breathing-dialog-close"
+        type="button"
+        data-breathing-dialog-close
+        aria-label="Close information"
+        autofocus
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+      </button>
+
+      <div class="breathing-dialog-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <circle cx="32" cy="34" r="20" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+          <path d="M25 7h14M32 7v7m0 20V21m0 13 10 7M14 18l5 5m31-5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+          <path d="M28 4h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <p class="breathing-eyebrow">A NOTE BEFORE YOU BEGIN</p>
+      <h2 id="breathing-info-title">Why Box Breathing Works</h2>
+      <p class="breathing-dialog-description" id="breathing-info-description">
+        Slow, controlled breathing can influence your <strong>autonomic nervous system</strong>, helping your body transition towards a calmer state. Following a predictable breathing rhythm can reduce feelings of stress and redirect your attention to the present moment.
+      </p>
+
+      <ol class="breathing-dialog-sequence">
+        <li><strong>Inhale (4s)</strong> — Breathe in gently as the circle expands.</li>
+        <li><strong>Hold (4s)</strong> — Pause comfortably with your lungs filled.</li>
+        <li><strong>Exhale (4s)</strong> — Release your breath slowly as the circle contracts.</li>
+        <li><strong>Hold (4s)</strong> — Pause briefly before beginning the next cycle.</li>
+      </ol>
+      <p class="breathing-dialog-note">
+        Follow the moving dot around the square. Never force your breath or hold it beyond what feels comfortable.
+      </p>
+
+      <button class="breathing-dialog-action" type="button" data-breathing-dialog-action>
+        Got it
+      </button>
+    </dialog>
+  </section>
+
+    </main>
+
+    <div id="page-transition" aria-hidden="true"></div>
+
+    <div
+      id="global-audio"
+      data-audio-base="/static/audio/"
+    ></div>
+
+    <button type="button" id="share-open" aria-haspopup="dialog" aria-controls="share-dialog">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M2 2h7v7H2z M13 2h7v7h-7z M2 13h7v7H2z M12 13h4v3h4v4h-3 M12 17v3h2 M20 12v2"/><path stroke-width="2.4" d="M4.3 5.5h2.4m7.6 0h2.4M4.3 16.5h2.4"/></svg>
+      Take Unstuck with you
+    </button>
+    <dialog id="share-dialog" aria-labelledby="share-heading">
+      <form method="dialog"><button aria-label="Close QR code" autofocus>×</button></form>
+      <h2 id="share-heading">Continue on your phone</h2>
+      <img src="/static/unstuck-qr.png" width="296" height="296" alt="QR code for the Unstuck homepage">
+      <p>Scan with your camera to open Unstuck.</p>
+      <small>Journal entries stay in the browser where you write them.</small>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | Unstuck</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/audio-mixer.css">
+    
+  <link
+    rel="stylesheet"
+    href="/static/css/journal.css"
+  >
+
+    <script src="/static/js/main.js" defer></script>
+    <script src="/static/js/audio-mixer.js" defer></script>
+    <script src="/static/js/games-dialog.js" defer></script>
+    
+  <script src="/static/js/journal.js" defer data-page-module></script>
+
+    <meta name="description" content="Choose a focus timer, take a breathing break, play a puzzle or reflect in a journal saved in your browser.">
+    <link rel="stylesheet" href="/static/css/share.css">
+    <script src="/static/js/share.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <button
+        class="site-menu-toggle"
+        id="site-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+      >
+        <span>Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <nav class="site-navigation" id="site-navigation" aria-label="Main navigation" hidden>
+        <a href="/">Home</a>
+        <a href="/focus">Focus Room</a>
+        <a href="/breathe">Breathe &amp; Reset</a>
+        <a href="/journal">My Journal</a>
+      </nav>
+    </header>
+
+    <main id="page-content" class="page-content" data-page="{{ page_id }}" tabindex="-1">
+      
+  <section class="page-intro journal-intro" aria-labelledby="journal-heading">
+    <p class="eyebrow">A SPACE TO REFLECT</p>
+    <h1 id="journal-heading">My Journal</h1>
+    <p class="lead">A space to reflect, one day at a time.</p>
+  </section>
+
+  <section class="journal-dashboard" aria-label="Journal entries">
+    <div class="journal-toolbar">
+      <button class="button journal-new-button" type="button" data-new-entry data-magnetic>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+        </svg>
+        New Entry
+      </button>
+
+      <div class="journal-search">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.7" cy="8.7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+          <path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+        <input
+          type="text"
+          data-journal-search
+          aria-label="Search journal entries"
+          placeholder="Search your entries..."
+          autocomplete="off"
+        >
+        <button
+          class="journal-search-clear"
+          type="button"
+          data-clear-search
+          aria-label="Clear search"
+          hidden
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="journal-entry-count" data-entry-count>0 entries</p>
+    </div>
+
+    <p class="journal-storage-warning" data-storage-warning role="alert" hidden></p>
+
+    <section class="journal-empty-state" data-empty-state aria-labelledby="journal-empty-heading" hidden>
+      <svg class="journal-notebook-icon" viewBox="0 0 72 72" aria-hidden="true">
+        <path d="M20 12.5h35a4 4 0 0 1 4 4v42a4 4 0 0 1-4 4H20a7 7 0 0 1-7-7v-36a7 7 0 0 1 7-7Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+        <path d="M20 12.5a7 7 0 0 0 0 14h39M24 37h24M24 45h20M24 53h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        <path d="M19 19.5h.1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+      </svg>
+      <h2 id="journal-empty-heading">Your story starts here.</h2>
+      <p>Take a moment to write down your thoughts, ideas or anything on your mind.</p>
+      <button class="button journal-empty-button" type="button" data-empty-new data-magnetic>Write your first entry</button>
+    </section>
+
+    <section class="journal-no-results" data-no-results aria-live="polite" hidden>
+      <p>No entries found.</p>
+      <button type="button" class="journal-clear-results" data-clear-results>Clear search</button>
+    </section>
+
+    <div class="journal-entry-grid" data-entry-grid></div>
+
+    <p class="journal-local-note">Entries are saved locally in this browser.</p>
+  </section>
+
+  <dialog
+    class="journal-dialog journal-editor-dialog"
+    data-editor-dialog
+    aria-labelledby="journal-editor-heading"
+    aria-describedby="journal-editor-date"
+  >
+    <div class="journal-dialog-header">
+      <div>
+        <p class="journal-modal-eyebrow">A NOTE TO YOURSELF</p>
+        <h2 id="journal-editor-heading" data-editor-heading>New Entry</h2>
+        <p class="journal-editor-date" id="journal-editor-date" data-editor-date></p>
+      </div>
+      <button class="journal-icon-button journal-modal-close" type="button" data-editor-close aria-label="Close editor">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <label class="journal-field-label" for="journal-entry-title">Title <span>(optional)</span></label>
+    <input
+      class="journal-title-input"
+      id="journal-entry-title"
+      data-editor-title
+      type="text"
+      maxlength="160"
+      placeholder="Give your entry a title..."
+      autocomplete="off"
+    >
+
+    <label class="journal-field-label journal-content-label" for="journal-entry-content">Your thoughts</label>
+    <textarea
+      class="journal-content-input"
+      id="journal-entry-content"
+      data-editor-content
+      placeholder="What's on your mind?"
+      spellcheck="true"
+    ></textarea>
+
+    <div class="journal-editor-footer">
+      <span class="journal-word-count" data-word-count>0 words</span>
+      <span class="journal-editor-error" data-editor-error role="alert" hidden></span>
+      <div class="journal-dialog-actions">
+        <button class="journal-secondary-button" type="button" data-editor-cancel>Cancel</button>
+        <button class="button journal-save-button" type="button" data-editor-save>Save Entry</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog
+    class="journal-dialog journal-reading-dialog"
+    data-reading-dialog
+    aria-labelledby="journal-reading-heading"
+  >
+    <div class="journal-dialog-header">
+      <div class="journal-reading-heading">
+        <p class="journal-modal-eyebrow">A SPACE TO REFLECT</p>
+        <h2 id="journal-reading-heading" data-reading-title></h2>
+        <p class="journal-reading-date" data-reading-date></p>
+        <p class="journal-reading-edited" data-reading-edited hidden></p>
+      </div>
+      <button class="journal-icon-button journal-modal-close" type="button" data-reading-close aria-label="Close entry">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="journal-reading-content" data-reading-content></div>
+
+    <div class="journal-dialog-actions journal-reading-actions">
+      <button class="journal-secondary-button" type="button" data-reading-close>Close</button>
+      <button class="journal-secondary-button journal-delete-reading" type="button" data-reading-delete>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M4.5 6h11m-9.5 0 .6 10h7.8L15 6M8 6V4h4v2m-3 3v4m2-4v4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        Delete
+      </button>
+      <button class="button journal-save-button" type="button" data-reading-edit>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="m12.8 4.2 3 3M5 15l.7-3.2 8.5-8.5a1.4 1.4 0 0 1 2 2l-8.5 8.5L5 15Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        Edit
+      </button>
+    </div>
+  </dialog>
+
+  <dialog
+    class="journal-dialog journal-confirm-dialog"
+    data-delete-dialog
+    aria-labelledby="journal-delete-heading"
+    aria-describedby="journal-delete-description"
+  >
+    <p class="journal-modal-eyebrow">REMOVE ENTRY</p>
+    <h2 id="journal-delete-heading">Delete this entry?</h2>
+    <p id="journal-delete-description">Are you sure you want to delete this entry? This action cannot be undone.</p>
+    <p class="journal-confirm-error" data-delete-error role="alert" hidden></p>
+    <div class="journal-dialog-actions">
+      <button class="journal-secondary-button" type="button" data-delete-cancel>Cancel</button>
+      <button class="journal-danger-button" type="button" data-delete-confirm>Delete</button>
+    </div>
+  </dialog>
+
+  <dialog
+    class="journal-dialog journal-confirm-dialog"
+    data-discard-dialog
+    aria-labelledby="journal-discard-heading"
+    aria-describedby="journal-discard-description"
+  >
+    <p class="journal-modal-eyebrow">UNSAVED CHANGES</p>
+    <h2 id="journal-discard-heading">Discard your changes?</h2>
+    <p id="journal-discard-description">Your unsaved writing will be lost if you leave this entry.</p>
+    <div class="journal-dialog-actions">
+      <button class="journal-secondary-button" type="button" data-discard-cancel>Keep writing</button>
+      <button class="journal-danger-button" type="button" data-discard-confirm>Discard</button>
+    </div>
+  </dialog>
+
+  <p class="journal-toast" data-journal-toast role="status" aria-live="polite" hidden></p>
+
+    </main>
+
+    <div id="page-transition" aria-hidden="true"></div>
+
+    <div
+      id="global-audio"
+      data-audio-base="/static/audio/"
+    ></div>
+
+    <button type="button" id="share-open" aria-haspopup="dialog" aria-controls="share-dialog">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M2 2h7v7H2z M13 2h7v7h-7z M2 13h7v7H2z M12 13h4v3h4v4h-3 M12 17v3h2 M20 12v2"/><path stroke-width="2.4" d="M4.3 5.5h2.4m7.6 0h2.4M4.3 16.5h2.4"/></svg>
+      Take Unstuck with you
+    </button>
+    <dialog id="share-dialog" aria-labelledby="share-heading">
+      <form method="dialog"><button aria-label="Close QR code" autofocus>×</button></form>
+      <h2 id="share-heading">Continue on your phone</h2>
+      <img src="/static/unstuck-qr.png" width="296" height="296" alt="QR code for the Unstuck homepage">
+      <p>Scan with your camera to open Unstuck.</p>
+      <small>Journal entries stay in the browser where you write them.</small>
+    </dialog>
+  </body>
+</html>
