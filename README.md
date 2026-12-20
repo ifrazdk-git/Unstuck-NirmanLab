@@ -11,19 +11,13 @@ Unstuck is my first web project, built for the 2026 Nirman Lab exhibition at Ter
 - **My Journal** — Write, edit, search and delete reflections. Entries stay in the current browser's local storage. Clearing site data removes them.
 - **Sound mixer** — Combine ambient sounds and adjust each track's volume independently on the live site.
 
-## Run locally
+## Live Website
 
-With Python 3.12 installed, open a terminal in the project folder. These commands use Windows PowerShell.
+Try Unstuck directly in your browser.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-flask.txt
-.\.venv\Scripts\python.exe flask_app.py
-```
+[Visit Unstuck](https://ifrazzz.pythonanywhere.com/)
 
-Open [localhost](http://127.0.0.1:5000/) in your browser.
-
-The audio recordings are excluded from this repository. Local playback needs your own authorized files under `static/audio/`, matching the paths in `static/js/audio-mixer.js`. The QR code opens the hosted demo.
+No installation or account required.
 
 ## How it works
 
